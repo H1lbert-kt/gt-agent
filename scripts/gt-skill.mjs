@@ -240,7 +240,7 @@ function usage() {
   node scripts/gt-skill.mjs sync <path-to-gt-skill> --apply [--confirm-external] [--replace]
 
 Add --skill grillme to any command to select skills/grillme instead of skills/gt.
-Install both skills as sibling directories for the complete methodology.
+Grill Me is an independent optional skill; GT does not require it.
 
 check is read-only. sync refuses external destinations without --confirm-external
 and divergent destinations without --replace; replaced content is kept in a sibling backup.`);

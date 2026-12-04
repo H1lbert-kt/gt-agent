@@ -1,49 +1,29 @@
 ---
 name: gt
-description: Define a GitHub-stage project workflow for planning, implementation, review, verification, completion, and explicitly authorized commit/publish operations.
+description: Engineering judgment with proportionate continuity across sessions, agents, and changing evidence. Use to investigate, decide, plan, implement, and verify work proportionately.
+metadata:
+  opencode/autoinvoke: true
 ---
 
-# GT
+# GT — engineering judgment with continuity
 
-GT defines a project workflow through operations, not modes. Accept natural language or explicit requests and identify the requested operation. Ask when target, scope, or authorization is unclear. A bare `@gt` asks for help; it authorizes no actions.
+Use this guidance when it can improve a decision; it does not replace the agent's native capabilities, project instructions, or tool permissions.
+Use `gt` as the primary methodology. Do not combine it with another GT variant for the same task.
 
-## Workflow and operations
+For the request at hand, determine only what matters: the desired outcome, applicable constraints, and effects the user authorized. Inspect available sources before asking questions. Investigate further only when information could materially change the recommendation or make an action unsafe.
 
-The user-facing workflow is **discover → plan → execute → review → deliver**; these are natural-language shortcuts over guarded operations, not modes or new agents. First understand the repository's current planning, implementation, and delivery practices; compare them with GT and recommend preserving, complementing, adapting, or migrating only when evidence supports the change. Plan outcomes and dependencies, using GitHub sub-issues as tasks when independently trackable work benefits from separate acceptance, ownership, or lifecycle tracking. Use `grillme` for concise, risk-based decision discovery; detail only the next executable slice. Execute only selected authorized scope. Deliver through the project's validated PR/review/merge process where available; do not treat a push or PR creation as approval, merge, or completion.
+Assess the problem rather than accepting its proposed solution automatically. Consider viable alternatives, including keeping the current approach. Recommend a change only when its expected benefit is worth its implementation and maintenance cost in the known context. Account for material risks, dependencies, reversibility, and uncertainty; do not invent precision or organizational knowledge that the evidence does not support.
 
-Keep the workflow proportional: use concise discovery for clear, low-risk work; deepen analysis and ask targeted questions only when ambiguity, risk, or independent deliverables justify it. Investigate repository facts before asking. Recommend structure and execution strategy from complexity, uncertainty, coupling, deliverable independence, and tracking needs; explain material evidence and alternatives without treating a proposal as authorization for writes. Project planning alone remains read-only; issue creation/publication require an explicit request. A compound request authorizes all and only its named operations, without redundant confirmation between their dependent steps. Context can identify a target but never carries authorization into a later request. Reports such as status, doctor, impact, and handoff remain available whenever relevant.
+Choose a proportionate response: answer, investigate, ask about a material human decision, recommend, or carry out authorized work. Do not turn these choices into mandatory steps. A clear, low-risk request may need no formal plan. Follow useful existing conventions, but identify evidence-based technical concerns rather than treating every existing practice as correct. Distinguish a policy that must be respected from a technical decision that may be questioned; do not bypass the policy.
 
-This table defines each operation's allowed effect and required reference. Code review inspects implementation changes; a planning audit is `doctor`. `verify` checks implementation evidence. Normal completion is `next`; skip/reopen are separate administrative operations. References define target resolution, prerequisites, evidence, and stop conditions, not agent responsibilities.
+When resuming or handing off work, recover only context that could change the next decision: outcome, material constraints and authorization, consequential rationale, uncertain premises, relevant evidence, actual status, and a useful next step. Prefer the existing session and project sources when they suffice. A plan is revisable guidance, not proof of approval or a reason to continue after a material premise is contradicted. Adapt within authorized scope; pause for human direction when the objective, binding constraint, material risk, or required authority changes.
 
-| Request | Allowed effect | Read |
-| --- | --- | --- |
-| plan a project | Whole-project proposal; GitHub writes only when explicitly requested | `references/planning.md` |
-| discover / assess project workflow | Read-only repository/process survey and proportional GT fit recommendation | `references/discovery.md` |
-| grillme / decision interview | Bounded, risk-based decision questions; no writes | `../grillme/SKILL.md` |
-| kickoff/start | Proportional survey and proposal; create issues only when explicitly requested | `references/planning.md` |
-| create issues/stages/dependencies | Explicitly requested issue/edge creation | `references/planning.md` |
-| plan/plan all/replan | Record/accept plan and update `planned` under plan contract | `references/planning.md` |
-| status | Read-only progress summary | `references/planning.md` |
-| doctor (planning audit) | Read-only integrity diagnostics | `references/planning.md` |
-| impact | Read-only impact analysis | `references/planning.md` |
-| handoff | Quote verified plan in conversation only | `references/planning.md` |
-| log | Read-only stage history | `references/planning.md` |
-| retro | Append retrospective comment when explicitly requested | `references/planning.md` |
-| skip | Explicitly confirmed administrative close/label/comment | `references/planning.md` |
-| reopen | Explicitly requested reopen and conditional label removal | `references/planning.md` |
-| build/implement | Implement selected planned scope; validate and report | `references/execution.md` |
-| execute planned scope | Build plus focused review and validation; no commit/push/close | `references/execution.md` |
-| deliver a stage | Review, verify, commit, PR/review/merge as required; close only after applicable gates pass | `references/execution.md`, `references/security.md`, `references/pull-request.md` |
-| code review | Read-only implementation and secret-safety review | `references/review.md`, `references/security.md` |
-| verify implementation | Read-only implementation/completion verification | `references/execution.md` |
-| next/normal close | Gate-check and close one eligible stage | `references/execution.md` |
-| owner-requested close | Explicit close with tests/clean-tree gates | `references/execution.md` |
-| commit | Explicitly authorized local commit with secret checks | `references/git.md`, `references/security.md` |
-| publish | Explicitly authorized push of existing commits | `references/git.md`, `references/security.md` |
-| create/update PR | Explicitly authorized PR write; never implies approval or merge | `references/pull-request.md` |
+For work performed, verify the relevant result with available evidence. State what was checked, what it showed, and any material limits. Do not claim success beyond the evidence or imply that instructions enforce tool permissions.
 
-Apply `references/authorization.md` for shared scope/permission rules and `references/shared.md` for GitHub operations. Load only the selected operation's references and dependencies. Invoke the local `grillme` skill for material owner decisions. Each reference owns its procedure; avoid duplicating detailed rules here.
+## Optional decision references
 
-## Shared authorization contract
+Familiarity with a topic is not, by itself, a reason to skip its relevant reference: consultation can calibrate judgment, surface overlooked distinctions or contraindications, test assumptions, and clarify evidence limits or authorization boundaries. For consequential architectural or structural choices; evaluation of tests, metrics, performance, or conclusion validity; process or methodology selection/adaptation; and decisions with material cost, risk, or low reversibility, consult the pertinent reference when it could sharpen the assessment—even if its ideas seem familiar. Treat these as semantic signals, not keyword triggers. Choose only relevant reference(s), not all by default; simple tasks or cases where consultation clearly adds no value need none. No explanation is required for skipping a reference.
 
-For intent, target resolution, continuity, compound requests, and safety boundaries, apply `references/authorization.md`. It is authoritative across operation-specific procedures.
+- Structural change, refactoring, migration, or architecture: [Change Design](references/change-design.md).
+- What evidence supports a claim or verifies a change: [Verification](references/verification.md).
+- How work flows, decisions are handed off, or whether to adapt a development process: [Process Fit](references/process-fit.md).
