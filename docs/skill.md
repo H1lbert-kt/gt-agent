@@ -52,6 +52,18 @@ One reported full engineering cycle produced promising observations and specific
 
 A separate three-session comparative smoke attempt was invalidated by contamination between conditions and failure to confirm prototype activation. It cannot support A/B/C conclusions. Deterministic repository tests check selected file structure, reference links, and bundle utility behavior. They do not test model responses or establish that GT changes outcomes.
 
+Run the active product and repository tests with Node.js 22:
+
+```sh
+node --test tests/*.test.mjs
+```
+
+Historical pilot fixture checks are separate and are not included in that command:
+
+```sh
+node --test evals/pilot/pilot.test.mjs
+```
+
 No controlled comparison currently demonstrates improvement, reduced cost, or superiority over conventional agents. Behavior may vary with model, context, tools, project instructions, and environment. The pilot materials under `../evals/pilot/` are exploratory and their local tests validate fixture consistency only, not behavioral validity.
 
 ## Installation and use

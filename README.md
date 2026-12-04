@@ -83,7 +83,7 @@ No controlled evidence currently establishes that GT improves outcomes, reduces 
 Run the local repository suite with Node.js 22:
 
 ```sh
-node --test tests/
+node --test tests/*.test.mjs
 ```
 
 The pilot fixture checks are separate:

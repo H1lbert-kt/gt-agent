@@ -46,8 +46,20 @@ test("maintained repository documentation links resolve locally", async () => {
 
 test("CI uses the supported Node baseline with read-only repository permissions", async () => {
   const workflow = await readFile(join(root, ".github", "workflows", "tests.yml"), "utf8");
+  const readme = await readFile(join(root, "README.md"), "utf8");
+  const guide = await readFile(join(root, "docs", "skill.md"), "utf8");
+  const activeTests = (await readdir(join(root, "tests")))
+    .filter((name) => name.endsWith(".test.mjs"))
+    .sort();
+
   assert.match(workflow, /node-version:\s*22/);
-  assert.match(workflow, /run:\s*node --test tests\//);
+  assert.match(workflow, /run:\s*node --test tests\/\*\.test\.mjs/);
+  assert.ok(activeTests.length > 0);
+  assert.deepEqual(activeTests, ["skill-bundle.test.mjs", "skill.test.mjs"]);
+  assert.match(readme, /node --test tests\/\*\.test\.mjs/);
+  assert.match(guide, /node --test tests\/\*\.test\.mjs/);
+  assert.match(readme, /node --test evals\/pilot\/pilot\.test\.mjs/);
+  assert.match(guide, /node --test evals\/pilot\/pilot\.test\.mjs/);
   assert.match(workflow, /permissions:\s*\n\s+contents:\s*read/);
   assert.match(workflow, /persist-credentials:\s*false/);
   assert.doesNotMatch(workflow, /secrets\.|issues:\s*write|contents:\s*write|git push/i);
